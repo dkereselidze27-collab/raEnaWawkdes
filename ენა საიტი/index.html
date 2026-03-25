@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🇬🇪 ქართული საგანძური • გადაარჩინე ენა თამაშით</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700&amp;display=swap');
+        
+        :root {
+            --georgian-red: #e31b23;
+        }
+        
+        * {
+            font-family: 'Noto Sans Georgian', system-ui, sans-serif;
+        }
+        
+        .hero-bg {
+            background: linear-gradient(135deg, #e31b23 0%, #9c0f17 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%22100%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%2250%25%22 font-size=%2240%22 fill=%22rgba(255,255,255,0.1)%22%3E🇬🇪%3C/text%3E%3C/svg%27') repeat;
+            opacity: 0.15;
+            pointer-events: none;
+        }
+        
+        .nav-link {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .nav-link:hover {
+            transform: translateY(-2px);
+            color: #e31b23 !important;
+        }
+        
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px) scale(1.03);
+            box-shadow: 0 25px 50px -12px rgb(227 27 35);
+        }
+        
+        .flag-stripes {
+            background: repeating-linear-gradient(
+                90deg,
+                #fff,
+                #fff 20px,
+                #e31b23 20px,
+                #e31b23 40px
+            );
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-white">
+
+    
+    <nav class="bg-white/10 backdrop-blur-lg border-b border-white/10 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-[#e31b23] rounded-2xl flex items-center justify-center text-3xl shadow-inner">🇬🇪</div>
+                <div>
+                    <h1 class="text-3xl font-bold tracking-tighter">ქართული საგანძური</h1>
+                    <p class="text-xs text-white/70 -mt-1">გადაარჩინე ენა • თამაშით</p>
+                </div>
+            </div>
+
+            <div class="hidden md:flex items-center gap-8 text-lg">
+                <a href="#daily" onclick="navigateToSection('daily')" class="nav-link flex items-center gap-2 hover:text-[#e31b23]">
+                    <i class="fa-solid fa-gem"></i>
+                    დღის საგანძური
+                </a>
+                <a href="#quiz" onclick="navigateToSection('quiz')" class="nav-link flex items-center gap-2 hover:text-[#e31b23]">
+                    <i class="fa-solid fa-gamepad"></i>
+                    თამაში
+                </a>
+                <a href="#leaderboard" onclick="navigateToSection('leaderboard')" class="nav-link flex items-center gap-2 hover:text-[#e31b23]">
+                    <i class="fa-solid fa-trophy"></i>
+                    რეიტინგი
+                </a>
+                <a href="#profile" onclick="navigateToSection('profile')" class="nav-link flex items-center gap-2 hover:text-[#e31b23]">
+                    <i class="fa-solid fa-user"></i>
+                    ჩემი პროფილი
+                </a>
+            </div>
+
+            <!-- მომხმარებელი -->
+            <div class="flex items-center gap-4">
+                <div onclick="showProfileModal()" class="flex items-center gap-2 cursor-pointer">
+                    <div class="text-right">
+                        <p class="font-semibold">დავით</p>
+                        <p id="nav-points" class="text-sm text-emerald-400">1240 ქულა • დონე 3</p>
+                    </div>
+                    <div class="w-9 h-9 bg-gradient-to-br from-[#e31b23] to-amber-400 rounded-2xl flex items-center justify-center text-xl shadow-md">👑</div>
+                </div>
+                
+                <!-- მობილური მენიუ -->
+                <button onclick="toggleMobileMenu()" class="md:hidden text-3xl">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- მობილური მენიუ -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white/10 backdrop-blur-lg border-t border-white/10 px-6 py-6">
+            <div class="flex flex-col gap-6 text-lg">
+                <a href="#daily" onclick="navigateToSection('daily');toggleMobileMenu()" class="flex items-center gap-3">
+                    <i class="fa-solid fa-gem w-5"></i> დღის საგანძური
+                </a>
+                <a href="#quiz" onclick="navigateToSection('quiz');toggleMobileMenu()" class="flex items-center gap-3">
+                    <i class="fa-solid fa-gamepad w-5"></i> თამაში
+                </a>
+                <a href="#leaderboard" onclick="navigateToSection('leaderboard');toggleMobileMenu()" class="flex items-center gap-3">
+                    <i class="fa-solid fa-trophy w-5"></i> ლიდერბორდი
+                </a>
+                <a href="#profile" onclick="navigateToSection('profile');toggleMobileMenu()" class="flex items-center gap-3">
+                    <i class="fa-solid fa-user w-5"></i> ჩემი პროფილი
+                </a>
+                <div class="pt-6 border-t border-white/20 text-sm flex items-center justify-between">
+                    <span class="text-emerald-400">დღეს გამოიყენე 5 ახალი სიტყვა!</span>
+                    <span onclick="claimDailyBonus()" class="cursor-pointer px-6 py-2 bg-emerald-500 rounded-3xl text-sm font-medium">მიიღე +200 ქულა</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header id="hero" class="hero-bg text-white py-20">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-8">
+                <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-md px-5 py-2 rounded-3xl text-sm font-medium">
+                    <span class="relative flex h-3 w-3">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-400"></span>
+                    </span>
+                    1243 ადამიანი ახლა თამაშობს
+                </div>
+                
+                <h1 class="text-6xl md:text-7xl font-bold leading-none tracking-tighter">
+                    გადაარჩინე<br>ქართული ენა<br><span class="text-amber-300">თამაშით!</span>
+                </h1>
+                
+                <p class="text-2xl max-w-lg text-white/90">
+                    ახალი სიტყვები • ანდაზები • ბარბარიზმების ქართული შესატყვისები • ქულები • დონეები • მეგობრების შეჯიბრი
+                </p>
+                
+                <div class="flex flex-wrap gap-4">
+                    <button onclick="startQuiz()" 
+                            class="px-10 py-5 bg-white text-[#e31b23] font-semibold text-xl rounded-3xl flex items-center gap-3 hover:scale-105 transition">
+                        <i class="fa-solid fa-play"></i>
+                        დაიწყე თამაში
+                    </button>
+                    
+                    <button onclick="navigateToSection('daily')" 
+                            class="px-8 py-5 border-2 border-white/70 font-semibold text-xl rounded-3xl flex items-center gap-3 hover:bg-white/10 transition">
+                        <i class="fa-solid fa-gem"></i>
+                        დღის საგანძური
+                    </button>
+                </div>
+                
+                <div class="flex items-center gap-8 text-sm">
+                    <div class="flex -space-x-4">
+                        <div class="w-8 h-8 bg-amber-400 rounded-2xl flex items-center justify-center text-xs ring-2 ring-white">🇬🇪</div>
+                        <div class="w-8 h-8 bg-sky-400 rounded-2xl flex items-center justify-center text-xs ring-2 ring-white">📖</div>
+                        <div class="w-8 h-8 bg-emerald-400 rounded-2xl flex items-center justify-center text-xs ring-2 ring-white">🏆</div>
+                    </div>
+                    <p class="max-w-[240px]">შეჯიბრი მეგობრებთან და მიიღე წოდება „ენის მხსნელი“</p>
+                </div>
+            </div>
+            
+            <!-- დეკორატიული ბარათი -->
+            <div class="hidden md:block relative">
+                <div class="bg-white/10 backdrop-blur-3xl rounded-3xl p-8 border border-white/20 shadow-2xl">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-emerald-400 text-sm font-medium">შენი დღეს შეძენილი ქულები</p>
+                            <p id="hero-points" class="text-7xl font-bold text-amber-300">1240</p>
+                        </div>
+                        <div class="text-8xl">🏆</div>
+                    </div>
+                    <div class="mt-8 bg-white/10 rounded-2xl p-4">
+                        <div class="flex justify-between text-sm mb-2">
+                            <span>დონე 3</span>
+                            <span>დონე 4-მდე დარჩა 260 ქულა</span>
+                        </div>
+                        <div class="h-3 bg-white/20 rounded-3xl overflow-hidden">
+                            <div class="h-full w-[72%] bg-gradient-to-r from-amber-300 to-yellow-400"></div>
+                        </div>
+                    </div>
+                    <div class="mt-6 text-center text-xs uppercase tracking-widest text-white/60">დღეს შენ გადაარჩინე 7 ბარბარიზმი</div>
+                </div>
+                
+                <!-- მცირე მცურავი ელემენტები -->
+                <div class="absolute -top-6 -right-6 bg-white text-[#e31b23] text-sm font-bold px-6 py-3 rounded-3xl shadow-xl rotate-12">
+                    +150 ქულა!
+                </div>
+                <div class="absolute -bottom-6 -left-6 text-4xl">📜</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- დღის საგანძური -->
+    <section id="daily" class="max-w-7xl mx-auto px-6 py-16">
+        <div class="flex justify-between items-baseline mb-8">
+            <h2 class="text-4xl font-bold flex items-center gap-4">
+                <i class="fa-solid fa-gem text-[#e31b23]"></i>
+                დღის საგანძური
+            </h2>
+            <button onclick="newDailyItem()" 
+                    class="flex items-center gap-2 text-sm font-medium hover:text-[#e31b23]">
+                <i class="fa-solid fa-sync"></i>
+                ახალი საგანძური
+            </button>
+        </div>
+        
+        <div class="grid md:grid-cols-3 gap-8">
+            <!-- ახალი სიტყვა -->
+            <div id="daily-word" class="card-hover bg-white/5 rounded-3xl p-8 border border-white/10">
+                <div class="uppercase text-xs tracking-widest text-amber-400 mb-3">ახალი ქართული სიტყვა</div>
+                <p id="word-georgian" class="text-5xl font-semibold mb-2">გლობალური ქსელი</p>
+                <p id="word-foreign" class="text-white/60 text-xl">ნაცვლად „ინტერნეტი“</p>
+                <div class="mt-8 pt-8 border-t border-white/10 flex gap-3">
+                    <span onclick="useWord(150)" class="cursor-pointer flex-1 text-center py-4 bg-emerald-400/10 hover:bg-emerald-400/30 text-emerald-400 rounded-2xl text-sm font-medium">გამოვიყენებ (+150 ქ)</span>
+                    <span onclick="shareWord()" class="cursor-pointer flex-1 text-center py-4 bg-white/10 hover:bg-white/20 rounded-2xl text-sm font-medium">გავაზიარო მეგობრებს</span>
+                </div>
+            </div>
+            
+            <!-- ანდაზა -->
+            <div id="daily-proverb" class="card-hover bg-white/5 rounded-3xl p-8 border border-white/10">
+                <div class="uppercase text-xs tracking-widest text-sky-400 mb-3">დღის ანდაზა</div>
+                <p id="proverb-text" class="text-2xl leading-tight font-medium">"სიტყვა ვერცხლია, დუმილი ოქრო"</p>
+                <p class="text-xs text-white/40 mt-8">ძველი ქართული სიბრძნე</p>
+                <div class="mt-auto pt-8 text-emerald-400 text-sm flex items-center justify-between">
+                    <span onclick="likeProverb()" class="cursor-pointer">❤️ მომწონს</span>
+                    <span>შენ გაიხსენე 3 ანდაზა ამ კვირაში</span>
+                </div>
+            </div>
+            
+            <!-- გამონათქვამი -->
+            <div id="daily-expression" class="card-hover bg-white/5 rounded-3xl p-8 border border-white/10">
+                <div class="uppercase text-xs tracking-widest text-purple-400 mb-3">გამონათქვამი დღისთვის</div>
+                <p id="expression-text" class="text-2xl leading-tight font-medium">"ჯობია ერთი ჭკვიანი მტერი, ვიდრე ასი სულელი მეგობარი"</p>
+                <button onclick="completeExpression(80)" 
+                        class="mt-12 w-full py-4 bg-purple-400/10 hover:bg-purple-400/30 text-purple-400 rounded-2xl text-sm font-medium">
+                    გამოვიყენე საუბარში (+80 ქულა)
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- თამაში - QUIZ -->
+    <section id="quiz" class="max-w-7xl mx-auto px-6 py-16 bg-slate-900/60">
+        <div class="flex items-center justify-between mb-10">
+            <div>
+                <h2 class="text-4xl font-bold flex items-center gap-4">
+                    <i class="fa-solid fa-gamepad text-[#e31b23]"></i>
+                    ბარბარიზმი → ქართული შესატყვისი
+                </h2>
+                <p class="text-white/70">აირჩიე სწორი პასუხი და დააგროვე ქულები</p>
+            </div>
+            <div class="flex items-center gap-6 text-sm">
+                <div>შენი ქულა ამ რაუნდში: <span id="quiz-score" class="font-bold text-3xl text-amber-300">0</span></div>
+                <div class="h-8 w-px bg-white/20"></div>
+                <div>დარჩენილი კითხვები: <span id="remaining" class="font-mono font-bold">4</span></div>
+            </div>
+        </div>
+        
+        <div id="quiz-container" class="max-w-2xl mx-auto bg-white/5 rounded-3xl p-10 border border-white/10">
+            <!-- JS-ით ივსება -->
+            <div id="quiz-question" class="text-center">
+                <div class="text-3xl mb-8 font-medium" id="barbarism">კითხვა იტვირთება...</div>
+                
+                <div id="options" class="grid grid-cols-1 gap-4"></div>
+                
+                <div class="mt-12 flex justify-center gap-6">
+                    <button onclick="skipQuestion()" 
+                            class="px-8 py-3 text-white/60 hover:text-white flex items-center gap-2">
+                        <i class="fa-solid fa-forward"></i> გამოტოვება
+                    </button>
+                    <div id="feedback" class="hidden text-lg font-medium"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-center mt-10 text-sm text-white/50">
+            სწორი პასუხი = +100 ქულა • 4 კითხვა = შესაძლო 400 ქულა
+        </div>
+    </section>
+
+    <!-- ლიდერბორდი -->
+    <section id="leaderboard" class="max-w-7xl mx-auto px-6 py-16">
+        <h2 class="text-4xl font-bold mb-8 flex items-center gap-4">
+            <i class="fa-solid fa-trophy text-amber-400"></i>
+            ლიდერბორდი • მეგობრების შეჯიბრი
+        </h2>
+        
+        <div class="bg-white/5 rounded-3xl overflow-hidden border border-white/10">
+            <table class="w-full">
+                <thead>
+                    <tr class="bg-white/10 text-left text-sm uppercase tracking-widest">
+                        <th class="px-8 py-6 w-12">#</th>
+                        <th class="px-8 py-6">მოთამაშე</th>
+                        <th class="px-8 py-6 text-center">დონე</th>
+                        <th class="px-8 py-6 text-right">ქულები</th>
+                        <th class="px-8 py-6 w-32 text-center">სტატუსი</th>
+                    </tr>
+                </thead>
+                <tbody id="leaderboard-body" class="text-lg divide-y divide-white/10">
+                    <!-- JS-ით ივსება -->
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="text-center mt-8 text-white/60 text-sm flex items-center justify-center gap-2">
+            <i class="fa-solid fa-medal"></i>
+            შენ ამჟამად 7-ე ადგილზე ხარ • გააუმჯობესე შედეგი და გახდი #1!
+        </div>
+    </section>
+
+    <!-- პროფილი -->
+    <section id="profile" class="max-w-7xl mx-auto px-6 py-16 bg-slate-900">
+        <div class="grid md:grid-cols-12 gap-8">
+            <div class="md:col-span-4">
+                <div class="bg-gradient-to-br from-[#e31b23] to-amber-400 text-white rounded-3xl p-8 h-full flex flex-col">
+                    <div class="flex justify-between">
+                        <div class="text-6xl">👑</div>
+                        <div class="text-right">
+                            <div class="uppercase text-xs opacity-75">შენი წოდება</div>
+                            <div class="text-4xl font-bold">ენის მხსნელი</div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-auto">
+                        <div class="flex justify-between items-baseline">
+                            <div class="text-7xl font-bold" id="profile-points">1240</div>
+                            <div>
+                                <span class="text-2xl">დონე</span>
+                                <span id="profile-level" class="text-6xl font-bold ml-2">3</span>
+                            </div>
+                        </div>
+                        <div class="h-2 bg-white/30 rounded-3xl mt-4 mb-1">
+                            <div id="level-progress" class="h-full w-3/4 bg-white rounded-3xl"></div>
+                        </div>
+                        <p class="text-xs opacity-75">260 ქულა დარჩა მე-4 დონემდე</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="md:col-span-8 space-y-8">
+                <div class="grid grid-cols-3 gap-6">
+                    <div class="bg-white/5 rounded-3xl p-6 text-center">
+                        <div class="text-emerald-400 text-5xl mb-3">🔥</div>
+                        <div class="text-3xl font-bold">7</div>
+                        <div class="text-sm text-white/60">დღის სერია</div>
+                    </div>
+                    <div class="bg-white/5 rounded-3xl p-6 text-center">
+                        <div class="text-sky-400 text-5xl mb-3">🏅</div>
+                        <div class="text-3xl font-bold">14</div>
+                        <div class="text-sm text-white/60">შეჯიბრები მოგებული</div>
+                    </div>
+                    <div class="bg-white/5 rounded-3xl p-6 text-center">
+                        <div class="text-purple-400 text-5xl mb-3">📚</div>
+                        <div class="text-3xl font-bold">42</div>
+                        <div class="text-sm text-white/60">სიტყვები შენისებული</div>
+                    </div>
+                </div>
+                
+                <div class="bg-white/5 rounded-3xl p-8">
+                    <h3 class="font-medium mb-6">შენი ბოლო გამარჯვებები</h3>
+                    <div class="flex gap-4 flex-wrap">
+                        <div class="bg-white/10 px-5 py-2 rounded-3xl text-sm flex items-center gap-2">
+                            <span class="text-emerald-400">+100</span> 
+                            <span>„ბაი“ → „ნახვამდის“</span>
+                        </div>
+                        <div class="bg-white/10 px-5 py-2 rounded-3xl text-sm flex items-center gap-2">
+                            <span class="text-emerald-400">+100</span> 
+                            <span>„სუპერ“ → „შესანიშნავი“</span>
+                        </div>
+                        <div class="bg-white/10 px-5 py-2 rounded-3xl text-sm flex items-center gap-2">
+                            <span class="text-emerald-400">+150</span> 
+                            <span>გლობალური ქსელი გამოიყენე</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <button onclick="inviteFriends()" 
+                        class="w-full py-6 text-xl font-medium bg-gradient-to-r from-amber-300 to-yellow-400 text-slate-950 rounded-3xl flex items-center justify-center gap-3 hover:scale-105 transition">
+                    <i class="fa-solid fa-share-nodes"></i>
+                    მოიწვიე მეგობრები და მიიღე ბონუსი 300 ქულა
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-black py-12 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-6 text-center text-white/50 text-sm">
+            © 2026 ქართული საგანძური • შექმნილია სიყვარულით ქართული ენის მიმართ<br>
+            HTML + Tailwind CSS + JavaScript • სრულიად ფუნქციონალური დემო
+        </div>
+    </footer>
+
+    <!-- პროფილის მოდალი -->
+    <div onclick="if(event.target.id === 'profileModal') hideProfileModal()" 
+         id="profileModal" class="hidden fixed inset-0 bg-black/70 backdrop-blur-sm z-[9999] flex items-center justify-center">
+        <div onclick="event.stopImmediatePropagation()" 
+             class="bg-slate-900 rounded-3xl max-w-md w-full mx-4 p-8">
+            <h3 class="text-2xl font-semibold mb-8">ჩემი პროფილი</h3>
+            <div class="flex justify-center mb-8">
+                <div class="w-24 h-24 bg-gradient-to-br from-[#e31b23] to-amber-400 rounded-3xl flex items-center justify-center text-6xl">🇬🇪</div>
+            </div>
+            <p class="text-center text-4xl font-bold mb-1">დავით</p>
+            <p class="text-center text-emerald-400 mb-8">Rustavi, საქართველო</p>
+            
+            <div class="space-y-6">
+                <div class="flex justify-between">
+                    <span class="text-white/60">საერთო ქულები</span>
+                    <span id="modal-points" class="font-bold text-3xl">1240</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-white/60">დონე</span>
+                    <span id="modal-level" class="font-bold text-3xl">3</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-white/60">შენი რანგი ლიდერბორდში</span>
+                    <span class="font-bold text-3xl">7</span>
+                </div>
+            </div>
+            
+            <button onclick="hideProfileModal()" 
+                    class="mt-10 w-full py-4 bg-white text-slate-950 rounded-3xl font-semibold">დახურვა</button>
+        </div>
+    </div>
+
+    <script>
+        // Tailwind სკრიპტი
+        function initializeTailwind() {
+            return {
+                config(userConfig = {}) {
+                    return {
+                        content: [],
+                        theme: {
+                            extend: {
+                                colors: {
+                                    'georgian-red': '#e31b23'
+                                }
+                            }
+                        },
+                        plugins: [],
+                        ...userConfig,
+                    }
+                },
+                theme(userConfig = {}) {
+                    return {
+                        ...this.defaultTheme(),
+                        ...userConfig,
+                    }
+                },
+                defaultTheme() {
+                    return {
+                        extend: {},
+                    }
+                },
+            }
+        }
+        
+        // მონაცემები
+        let user = {
+            name: "დავით",
+            points: 1240,
+            level: 3,
+            progress: 72
+        }
+        
+        const quizzes = [
+            {
+                barbarism: "ჰელო",
+                options: ["გამარჯობა", "ნახვამდის", "გმადლობ", "რა გინდა"],
+                correct: "გამარჯობა",
+                points: 100
+            },
+            {
+                barbarism: "ბაი",
+                options: ["ნახვამდის", "გამარჯობა", "შენი ჯანი", "კარგად"],
+                correct: "ნახვამდის",
+                points: 100
+            },
+            {
+                barbarism: "სუპერ",
+                options: ["შესანიშნავი", "ცუდი", "ჩვეულებრივი", "საშინელი"],
+                correct: "შესანიშნავი",
+                points: 100
+            },
+            {
+                barbarism: "პრობლემა",
+                options: ["სირთულე", "გამარჯვება", "სიხარული", "წარმატება"],
+                correct: "სირთულე",
+                points: 100
+            }
+        ]
+        
+        let currentQuizIndex = 0
+        let quizScore = 0
+        
+        const leaderboardData = [
+            { rank: 1, name: "თამარ გ.", points: 2890, level: 7, flag: "🔥" },
+            { rank: 2, name: "გიორგი კ.", points: 2410, level: 6, flag: "🏆" },
+            { rank: 3, name: "ანა მ.", points: 2180, level: 6, flag: "" },
+            { rank: 4, name: "ლევან ბ.", points: 1950, level: 5, flag: "" },
+            { rank: 5, name: "მარიამ ჯ.", points: 1720, level: 5, flag: "" },
+            { rank: 6, name: "საბა თ.", points: 1380, level: 4, flag: "" },
+            { rank: 7, name: "დავით", points: 1240, level: 3, flag: "👑" },
+            { rank: 8, name: "ნინო ხ.", points: 1190, level: 3, flag: "" }
+        ]
+        
+        const dailyItems = {
+            word: {
+                georgian: "გლობალური ქსელი",
+                foreign: "ნაცვლად „ინტერნეტი“",
+                points: 150
+            },
+            proverb: {
+                text: "სიტყვა ვერცხლია, დუმილი ოქრო",
+                source: "ძველი ქართული სიბრძნე"
+            },
+            expression: {
+                text: "ჯობია ერთი ჭკვიანი მტერი, ვიდრე ასი სულელი მეგობარი",
+                points: 80
+            }
+        }
+        
+        
+        function updateUI() {
+            
+            document.getElementById('nav-points').innerHTML = `${user.points} ქულა • დონე ${user.level}`
+            
+            document.getElementById('hero-points').textContent = user.points
+            
+            document.getElementById('profile-points').textContent = user.points
+            document.getElementById('profile-level').textContent = user.level
+            document.getElementById('level-progress').style.width = `${user.progress}%`
+            
+            document.getElementById('modal-points').textContent = user.points
+            document.getElementById('modal-level').textContent = user.level
+        }
+        
+        function startQuiz() {
+            navigateToSection('quiz')
+            currentQuizIndex = 0
+            quizScore = 0
+            document.getElementById('quiz-score').textContent = '0'
+            loadQuestion()
+        }
+        
+        function loadQuestion() {
+            const q = quizzes[currentQuizIndex]
+            document.getElementById('barbarism').innerHTML = `რა არის ქართული შესატყვისი სიტყვის <span class="text-[#e31b23]">${q.barbarism}</span> ?`
+            
+            const container = document.getElementById('options')
+            container.innerHTML = ''
+            
+            q.options.forEach(option => {
+                const btn = document.createElement('button')
+                btn.className = "w-full text-left px-6 py-6 rounded-3xl border border-white/10 hover:border-[#e31b23] hover:bg-white/10 text-xl transition-all flex justify-between items-center"
+                btn.innerHTML = `
+                    ${option}
+                    <i class="fa-solid fa-circle-check opacity-0"></i>
+                `
+                btn.onclick = () => handleAnswer(option, q.correct, btn)
+                container.appendChild(btn)
+            })
+            
+            document.getElementById('remaining').textContent = quizzes.length - currentQuizIndex
+            document.getElementById('feedback').classList.add('hidden')
+        }
+        
+        function handleAnswer(selected, correct, btnElement) {
+            const allButtons = document.querySelectorAll('#options button')
+            allButtons.forEach(b => b.disabled = true)
+            
+            const feedback = document.getElementById('feedback')
+            
+            if (selected === correct) {
+                quizScore += 100
+                document.getElementById('quiz-score').textContent = quizScore
+                btnElement.classList.add('!border-emerald-400', '!bg-emerald-400/10')
+                btnElement.querySelector('i').classList.remove('opacity-0')
+                btnElement.querySelector('i').classList.add('text-emerald-400')
+                feedback.innerHTML = `<span class="text-emerald-400">✅ შესანიშნავია!</span>`
+                user.points += 100
+                updateUI()
+            } else {
+                btnElement.classList.add('!border-red-400', '!bg-red-400/10')
+                feedback.innerHTML = `<span class="text-red-400">❌ სწორი პასუხია: ${correct}</span>`
+            }
+            
+            feedback.classList.remove('hidden')
+            
+            setTimeout(() => {
+                currentQuizIndex++
+                if (currentQuizIndex < quizzes.length) {
+                    loadQuestion()
+                } else {
+                    endQuiz()
+                }
+            }, 1600)
+        }
+        
+        function skipQuestion() {
+            currentQuizIndex++
+            if (currentQuizIndex < quizzes.length) {
+                loadQuestion()
+            } else {
+                endQuiz()
+            }
+        }
+        
+        function endQuiz() {
+            const container = document.getElementById('quiz-question')
+            container.innerHTML = `
+                <div class="text-center py-12">
+                    <div class="text-8xl mb-6">🏆</div>
+                    <h3 class="text-4xl font-bold mb-3">რაუნდი დასრულდა!</h3>
+                    <p class="text-6xl text-amber-300 mb-8">${quizScore} ქულა</p>
+                    <p class="text-xl text-white/70 mb-12">შენ გააუმჯობესე შენი პროფილი!</p>
+                    <button onclick="startQuiz()" class="px-12 py-6 bg-[#e31b23] rounded-3xl text-xl font-semibold">კიდევ ერთი რაუნდი</button>
+                    <button onclick="navigateToSection('leaderboard')" class="mt-6 block mx-auto text-white/70">ნახე ლიდერბორდი</button>
+                </div>
+            `
+            
+            user.points += quizScore
+            updateUI()
+            renderLeaderboard()
+        }
+        
+        function renderLeaderboard() {
+            const tbody = document.getElementById('leaderboard-body')
+            tbody.innerHTML = ''
+            
+            leaderboardData.forEach(item => {
+                const row = document.createElement('tr')
+                row.className = item.name === "დავით" ? 'bg-amber-300/10' : ''
+                row.innerHTML = `
+                    <td class="px-8 py-6 font-mono">${item.rank}</td>
+                    <td class="px-8 py-6 flex items-center gap-3">
+                        ${item.name} 
+                        ${item.flag ? `<span class="text-xl">${item.flag}</span>` : ''}
+                    </td>
+                    <td class="px-8 py-6 text-center">
+                        <span class="px-4 py-1 bg-white/10 rounded-3xl text-sm">${item.level}</span>
+                    </td>
+                    <td class="px-8 py-6 text-right font-semibold">${item.points}</td>
+                    <td class="px-8 py-6">
+                        ${item.name === "დავით" ? 
+                        `<span class="text-emerald-400 text-sm font-medium flex items-center justify-center gap-1"><i class="fa-solid fa-arrow-trend-up"></i> შენ</span>` : 
+                        `<span class="text-white/40 text-xs">მეგობარი</span>`}
+                    </td>
+                `
+                tbody.appendChild(row)
+            })
+        }
+        
+        function navigateToSection(section) {
+            document.getElementById(section).scrollIntoView({ behavior: 'smooth' })
+        }
+        
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu')
+            menu.classList.toggle('hidden')
+        }
+        
+        function showProfileModal() {
+            document.getElementById('profileModal').classList.remove('hidden')
+            document.getElementById('profileModal').classList.add('flex')
+        }
+        
+        function hideProfileModal() {
+            const modal = document.getElementById('profileModal')
+            modal.classList.add('hidden')
+            modal.classList.remove('flex')
+        }
+        
+        function newDailyItem() {
+            
+            const wordEl = document.getElementById('daily-word')
+            wordEl.style.opacity = 0
+            setTimeout(() => {
+                dailyItems.word.georgian = ["სივრცული ქსელი", "შემოქმედებითი აზროვნება", "ენობრივი ძალა"][Math.floor(Math.random()*3)]
+                dailyItems.word.foreign = ["ნაცვლად „სოციალური ქსელი“", "ნაცვლად „კრეატივი“", "ნაცვლად „ენა“"][Math.floor(Math.random()*3)]
+                document.getElementById('word-georgian').textContent = dailyItems.word.georgian
+                document.getElementById('word-foreign').textContent = dailyItems.word.foreign
+                wordEl.style.opacity = 1
+            }, 400)
+            
+            alert('🎉 ახალი საგანძური გენერირებულია!')
+        }
+        
+        function useWord(points) {
+            user.points += points
+            updateUI()
+            alert(`✅ +${points} ქულა დაემატა! გამოიყენე ეს სიტყვა დღეს!`)
+        }
+        
+        function shareWord() {
+            alert('📤 გაზიარდა მეგობრებთან • +50 ქულა ბონუსად!')
+            user.points += 50
+            updateUI()
+        }
+        
+        function likeProverb() {
+            alert('❤️ ანდაზას მოეწონა 1243 ადამიანს შენთან ერთად!')
+        }
+        
+        function completeExpression(points) {
+            user.points += points
+            updateUI()
+            alert(`📜 გამონათქვამი გამოიყენებულია • +${points} ქულა!`)
+        }
+        
+        function claimDailyBonus() {
+            user.points += 200
+            updateUI()
+            alert('🎁 +200 ქულა დაემატა დღიური ბონუსისთვის!')
+            document.getElementById('mobileMenu').classList.add('hidden')
+        }
+        
+        function inviteFriends() {
+            alert('🔗 მოწვევის ლინკი გენერირებულია!\nგაუგზავნე მეგობრებს და ორივე მიიღებთ +300 ქულას!')
+            user.points += 300
+            updateUI()
+        }
+        
+        window.onload = function() {
+            initializeTailwind().config()
+            updateUI()
+            renderLeaderboard()
+            
+            
+            document.getElementById('word-georgian').textContent = dailyItems.word.georgian
+            document.getElementById('word-foreign').textContent = dailyItems.word.foreign
+            document.getElementById('proverb-text').textContent = dailyItems.proverb.text
+            document.getElementById('expression-text').textContent = dailyItems.expression.text
+            
+            console.log('%c✅ ქართული საგანძური სრულიად მზადაა! გახსენი index.html და ისიამოვნე თამაშით და სილამაზით!', 'background:#e31b23;color:#fff;padding:2px 6px;border-radius:4px')
+        }
+    </script>
+</body>
+</html>
